@@ -19,6 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:ui-rounded,"SF Pro Ro
 #hud .big{font-size:30px;font-weight:900;line-height:1.05}
 #hud .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-top:3px}
 #hud .row span:last-child{font-variant-numeric:tabular-nums}
+#hudTog{display:none;float:right;margin-left:8px;opacity:.6}
 #panel{position:fixed;right:12px;top:12px;width:290px;max-height:calc(100% - 24px);overflow:auto;padding:12px 14px}
 #hud,#panel{transition:opacity .5s}
 #panel h2{margin:0;font-size:17px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
@@ -59,6 +60,11 @@ body.intro #hud,body.intro #panel,body.intro #toast{opacity:0;pointer-events:non
  #hud{left:8px;top:8px;width:auto;max-width:62%;padding:7px 10px}
  #hud .big{font-size:22px}
  #hud .row{font-size:11.5px}
+ #hud{cursor:pointer;-webkit-tap-highlight-color:transparent}
+ #hudTog{display:inline}
+ #hud.mini .more{display:none}
+ #hud.mini .lbl{font-size:10px}
+ #hud.mini .big{font-size:19px}
  #panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:44%}
  #panel.collapsed .body{display:none}
  #toggle{display:inline-block}
@@ -74,9 +80,10 @@ body.intro #hud,body.intro #panel,body.intro #toast{opacity:0;pointer-events:non
 <canvas id="gl"></canvas>
 
 <div id="hud" class="card">
-  <div class="title">MALL MINUTE 🅿️</div>
+  <div class="title">MALL MINUTE 🅿️<span id="hudTog">▾</span></div>
   <div class="lbl">Est. wait for a good spot (from entrance)</div>
   <div class="big" id="hEst">–</div>
+  <div class="more">
   <div class="row"><span>A good spot opens every</span><span id="hOpen">–</span></div>
   <div class="row"><span>You win it</span><span id="hShare">–</span></div>
   <div class="row"><span>Lot</span><span id="hLot">–</span></div>
@@ -84,6 +91,7 @@ body.intro #hud,body.intro #panel,body.intro #toast{opacity:0;pointer-events:non
   <div class="row"><span>Live hunt ⏱</span><span id="hLive">–</span></div>
   <div class="row"><span>Runs · actual vs predicted</span><span id="hRuns">–</span></div>
   <div class="row"><span>Sim clock</span><span id="hClock">–</span></div>
+  </div>
 </div>
 
 <div id="panel" class="card">
@@ -668,6 +676,8 @@ function hud(){
  if(runs.length){const a=runs.reduce((x,r)=>x+r.a,0)/runs.length,pp=runs.reduce((x,r)=>x+r.p,0)/runs.length;$('hRuns').textContent=`${runs.length} · ${fmtMin(a)} / ${fmtMin(pp)}`;}else $('hRuns').textContent='–';
  $('hClock').textContent=fmtClock(simT)+` (${p.speed}×)`;}
 
+if(matchMedia('(max-width:760px)').matches)$('hud').classList.add('mini');
+$('hud').onclick=()=>{if(!matchMedia('(max-width:760px)').matches)return;const m=$('hud').classList.toggle('mini');$('hudTog').textContent=m?'▾':'▴';};
 $('toggle').onclick=()=>{$('panel').classList.toggle('collapsed');$('toggle').textContent=$('panel').classList.contains('collapsed')?'▴':'▾';};
 $('bMute').onclick=()=>{unlock();muted=!muted;$('bMute').textContent=muted?'🔇':'🔊';};
 $('bReset').onclick=()=>{runs=[];toast('Stats cleared');};
