@@ -1,3 +1,3 @@
-Gonna try keeping a weekly newsletter:
+# ijustdothings.com
 
-- [Weekly 2025-10-17](./newsletters/newsletter_2025-10-17.html)
+Portfolio of Nathaniel Evry. Static site served by GitHub Pages.
